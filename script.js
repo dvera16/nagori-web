@@ -185,7 +185,7 @@
       tab.type = "button";
       tab.className = "nv-tab";
       tab.tabIndex = -1;
-      tab.style.setProperty("--mood", getComputedStyle(step).getPropertyValue("--mood"));
+      tab.style.setProperty("--tab", "url(\"" + new URL("assets/lenguetas/lengueta_" + step.getAttribute("data-mood") + ".webp", document.baseURI).href + "\")");
       tab.addEventListener("click", function () { step.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); });
       tabs.appendChild(tab);
       if (reduceMotion) { src.controls = true; v.controls = true; }

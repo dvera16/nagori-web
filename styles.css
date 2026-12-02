@@ -470,12 +470,15 @@ section { padding: clamp(72px, 10vw, 120px) 0; position: relative; border-top: 1
 .nv-screen { position: absolute; inset: 0; margin: 0; visibility: hidden; }
 .nv-screen.is-on { visibility: visible; }
 .nv-screen video { width: 100%; height: 100%; }
-/* Lengüetas del color de cada ánimo, como las de la libreta: asoman por detrás del móvil */
-.nv-tabs { position: absolute; z-index: 0; left: -12px; top: 64px; display: flex; flex-direction: column; gap: 8px; }
+/* Las lengüetas de pergamino a la acuarela de la libreta de la app, una por ánimo: asoman por detrás del móvil.
+   Las piezas están pintadas de pie (flores arriba, base bajo el papel); aquí se tumban para que apunten a la izquierda. */
+.nv-tabs { position: absolute; z-index: 0; left: -44px; top: 58px; display: flex; flex-direction: column; gap: 6px; }
 .nv-device { z-index: 1; }
-.nv-tab { display: block; width: 26px; height: 40px; padding: 0; border: 0; border-radius: 7px 0 0 7px; background: var(--mood); opacity: .55; cursor: pointer;
-  transform: translateX(2px); transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s ease; }
-.nv-tab:hover { opacity: .85; }
+.nv-tab { position: relative; display: block; width: 68px; height: 36px; padding: 0; border: 0; background: none; opacity: .72; cursor: pointer;
+  transform: translateX(6px); transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s ease; }
+.nv-tab::before { content: ""; position: absolute; left: 50%; top: 50%; width: 36px; height: 68px; background: var(--tab) center / 100% 100% no-repeat;
+  transform: translate(-50%, -50%) rotate(-90deg); filter: drop-shadow(0 1px 2px rgba(59, 46, 35, .22)); }
+.nv-tab:hover { opacity: .92; }
 .nv-tab.is-active { opacity: 1; transform: translateX(-12px); }
 .nv-counter { position: absolute; top: -8px; right: -6px; z-index: 2; display: flex; align-items: baseline; gap: 4px; transform: translateY(-100%);
   font-family: var(--font-display); font-style: italic; color: var(--text-secondary); font-size: 20px; line-height: 1; }

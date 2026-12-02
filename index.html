@@ -82,7 +82,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261114" />
+<link rel="stylesheet" href="styles.css?v=20261202" />
 <script src="proteger.js?v=20261120"></script>
 </head>
 <body>
@@ -263,14 +263,14 @@ html.is-loading, html.is-loading body { overflow: hidden; }
       <div class="nv-steps" id="nvSteps">
         <svg class="nv-ink" id="nvInk" viewBox="0 0 24 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 0 C 4 90, 20 160, 12 250 S 3 420, 12 500 S 21 660, 12 750 S 5 900, 12 1000"/></svg>
 
-        <article class="nv-step" style="--mood:#B07A12">
+        <article class="nv-step" data-mood="feliz" style="--mood:#B07A12">
           <div class="nv-meta"><span class="nv-num">01</span><span class="nv-pill">Nuevo</span></div>
           <h3 class="nv-title"><span class="line"><span>Comparte</span></span><span class="line"><span><em>una frase.</em></span></span></h3>
           <p>Pasa el resaltador por lo que quieras enseñar y elige hasta tres recortes: sale una tarjeta de acuarela con la fecha y tu cita. El resto de la página no sale del móvil.</p>
           <div class="nv-media"><div class="device nv-device-m"><video muted playsinline loop preload="none" poster="assets/novedades/compartir.webp?v=20261116" aria-label="Grabación de la app: se subraya una frase de la página con el resaltador, se eligen dos fotos y se ve la tarjeta de acuarela que se compartirá"><source src="assets/novedades/compartir.mp4?v=20261116" type="video/mp4" /></video></div></div>
         </article>
 
-        <article class="nv-step" style="--mood:#C1662F">
+        <article class="nv-step" data-mood="agradecido" style="--mood:#C1662F">
           <div class="nv-meta"><span class="nv-num">02</span><span class="nv-pill">Nuevo</span><span class="pro">Vídeo con Pro</span></div>
           <h3 class="nv-title"><span class="line"><span>Tu mes,</span></span><span class="line"><span><em>en una tarjeta.</em></span></span></h3>
           <p>Páginas, días escritos, el ánimo más repetido y un calendario con el color de cada día, con hasta tres recortes que eliges tú. Para tus historias, sin enseñar nada de lo que escribes.</p>
@@ -278,28 +278,28 @@ html.is-loading, html.is-loading body { overflow: hidden; }
           <div class="nv-media"><div class="device nv-device-m"><video muted playsinline loop preload="none" poster="assets/novedades/resumen.webp?v=20261116" aria-label="Vídeo del resumen de noviembre generado por la app: el bonsái se pinta, suben las cifras del mes y el calendario se llena de gotas de colores"><source src="assets/novedades/resumen.mp4?v=20261116" type="video/mp4" /></video></div></div>
         </article>
 
-        <article class="nv-step" style="--mood:#5E7A55">
+        <article class="nv-step" data-mood="tranquilo" style="--mood:#5E7A55">
           <div class="nv-meta"><span class="nv-num">03</span><span class="nv-pill">Nuevo</span><span class="pro">Pro</span></div>
           <h3 class="nv-title"><span class="line"><span>El bonsái,</span></span><span class="line"><span><em>pintado a pincel.</em></span></span></h3>
           <p>Al abrir tus emociones, el árbol se pinta trazo a trazo sobre un paisaje de acuarela y cada hoja cae en su rama con el color de su ánimo. La hoja de papel lleva la cuenta.</p>
           <div class="nv-media"><div class="device nv-device-m"><video muted playsinline loop preload="none" poster="assets/novedades/bonsai.webp?v=20261116" aria-label="Grabación de la app: el bonsái de emociones se pinta a pincel sobre un paisaje de acuarela y se llena de hojas mientras sube el recuento"><source src="assets/novedades/bonsai.mp4?v=20261116" type="video/mp4" /></video></div></div>
         </article>
 
-        <article class="nv-step" style="--mood:#5A5A7E">
+        <article class="nv-step" data-mood="cansado" style="--mood:#5A5A7E">
           <div class="nv-meta"><span class="nv-num">04</span><span class="nv-pill">Nuevo</span><span class="pro">Pro</span></div>
           <h3 class="nv-title"><span class="line"><span>Pasa la hoja</span></span><span class="line"><span><em>con el dedo.</em></span></span></h3>
           <p>En el modo libreta, la página se dobla por la esquina que coges, como en un cuaderno de verdad. Las lengüetas de arriba llevan el color de cada día.</p>
           <div class="nv-media"><div class="device nv-device-m"><video muted playsinline loop preload="none" poster="assets/novedades/libreta.webp?v=20261116" aria-label="Grabación de la app: en el modo libreta se pasa la hoja del 14 de noviembre doblándola por la esquina y aparece la página siguiente con un post de Instagram pegado"><source src="assets/novedades/libreta.mp4?v=20261116" type="video/mp4" /></video></div></div>
         </article>
 
-        <article class="nv-step" style="--mood:#4F6B80">
+        <article class="nv-step" data-mood="triste" style="--mood:#4F6B80">
           <div class="nv-meta"><span class="nv-num">05</span><span class="nv-pill nv-free">Gratis</span></div>
           <h3 class="nv-title"><span class="line"><span>Busca en</span></span><span class="line"><span><em>todo tu diario.</em></span></span></h3>
           <p>Una palabra o una frase, y aparecen todas las páginas y notas donde sale, resaltada y con su fecha. Da igual que pongas tildes o no.</p>
           <div class="nv-media"><div class="device nv-device-m"><video muted playsinline loop preload="none" poster="assets/novedades/buscar.webp?v=20261116" aria-label="Grabación de la app: se escribe «playa» en el buscador, sale la página del 3 de noviembre con la palabra resaltada y se abre"><source src="assets/novedades/buscar.mp4?v=20261116" type="video/mp4" /></video></div></div>
         </article>
 
-        <article class="nv-step" style="--mood:#A2412E">
+        <article class="nv-step" data-mood="ansioso" style="--mood:#A2412E">
           <div class="nv-meta"><span class="nv-num">06</span><span class="nv-pill nv-free">Gratis</span></div>
           <h3 class="nv-title"><span class="line"><span>¿Se te pasó</span></span><span class="line"><span><em>un día?</em></span></span></h3>
           <p>Elige la fecha en el calendario, donde cada día escrito es una hoja del color de su ánimo, y escribe su página como siempre. Se guarda en su día, no en el de hoy.</p>
@@ -506,7 +506,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/DrawSVGPlugin.min.js"></script>
-<script src="script.js?v=20261114"></script>
+<script src="script.js?v=20261202"></script>
 <script src="arbol.js?v=20261022-7"></script>
 <script src="contador.js?v=20261202"></script>
 </body>
