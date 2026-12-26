@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Aquí se escribe un diario: sin contador de visitas, sin letras de Google y sin nada de fuera.
+     «connect-src 'none'» hace que el navegador bloquee cualquier envío que se intentara desde esta página.
+     Toda la herramienta vive en esta carpeta, con rutas relativas: se puede llevar tal cual a otro alojamiento (con HTTPS). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+<meta name="referrer" content="no-referrer" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#f7daa9" />
+<title>Escribir en Nagori desde el PC</title>
+<link rel="icon" href="recursos/icono.png" />
+<link rel="preload" href="recursos/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="escribir.css" />
+</head>
+<body>
+<div class="papel" aria-hidden="true"></div>
+<div id="rama" aria-hidden="true"></div>
+<noscript><p class="aviso sinjs">Esta página necesita JavaScript. / This page needs JavaScript.</p></noscript>
+
+<!-- La pantalla Escribir de la app (WriteScreen.kt), medida a medida. -->
+<form id="hoja" novalidate>
+  <header class="columna">
+    <div class="barra">
+      <a class="icono" href="../" data-aria="inicio" data-icono="volver"></a>
+      <span id="momento"></span>
+      <button type="button" class="icono idioma"></button>
+      <button type="submit" id="listo"><svg data-icono="listo"></svg><span data-t="listo"></span></button>
+    </div>
+    <h1><button type="button" id="fecha"><span id="fechaTexto"></span><svg data-icono="otroDia"></svg></button><input id="dia" type="date" tabindex="-1" aria-hidden="true" required /></h1>
+    <p id="aviso" class="aviso" role="alert"></p>
+  </header>
+  <div class="rollo">
+    <div class="columna pagina">
+      <div id="animos" role="group" data-aria="animo"></div>
+      <div id="pauta">
+        <div id="espejo" aria-hidden="true"></div>
+        <textarea id="texto" rows="1" spellcheck="true" autocapitalize="sentences" data-aria="pagina" data-hueco="hueco" aria-describedby="limite"></textarea>
+      </div>
+      <progress id="medidor" max="1" value="0" aria-hidden="true" hidden></progress>
+      <p id="limite" role="status"></p>
+      <div class="pie">
+        <button type="button" id="guardar" class="pastilla" aria-pressed="false"><svg></svg><span></span></button>
+        <span id="cuenta"></span>
+      </div>
+      <p id="notaBorrador" class="nota" data-t="borradorNota" hidden></p>
+      <p class="nota" data-t="privado"></p>
+    </div>
+  </div>
+</form>
+
+<section id="paso" class="rollo centrado" aria-labelledby="pasoTitulo" hidden>
+  <div class="columna">
+    <h1 id="pasoTitulo" tabindex="-1" data-t="apunta"></h1>
+    <p class="suave" data-t="apuntaNota"></p>
+    <canvas id="qr" role="img" data-aria="codigos"></canvas>
+    <div class="acciones">
+      <button id="llego" class="pergamino" type="button" data-t="llego"></button>
+      <button id="volver" class="enlace" type="button" data-t="volver"></button>
+    </div>
+    <details>
+      <summary data-t="cuesta"></summary>
+      <p class="nota" data-t="cuestaNota"></p>
+      <label for="ritmo" data-t="ritmo"></label>
+      <input id="ritmo" type="range" min="2" max="8" value="5" />
+      <label for="tamano" data-t="tamano"></label>
+      <input id="tamano" type="range" min="40" max="100" value="100" />
+    </details>
+  </div>
+</section>
+
+<section id="hecho" class="rollo centrado" hidden>
+  <div class="columna">
+    <img class="sello" src="recursos/sello.webp" width="84" height="117" alt="" />
+    <h1 id="hechoTitulo" tabindex="-1" data-t="hecho"></h1>
+    <p class="suave" data-t="hechoNota"></p>
+    <div class="acciones">
+      <button id="otra" class="pergamino" type="button" data-t="otra"></button>
+      <button id="recuperar" class="enlace" type="button" data-t="recuperar"></button>
+    </div>
+  </div>
+</section>
+
+<img id="sello" src="recursos/sello.webp" width="84" height="117" alt="" hidden />
+<script src="codigos.js"></script>
+<script src="dibujos.js"></script>
+<script src="hoja.js"></script>
+<script src="escribir.js"></script>
+</body>
+</html>
