@@ -347,7 +347,10 @@
       if (fluttering >= 6) return;
       var leaf = null, k;
       for (k = 0; k < 20 && !leaf; k++) { var l = state.leaves[Math.floor(Math.random() * state.leaves.length)]; if (!l.busy && l.pop > .99) leaf = l; }
-      if (!leaf) return;
+      if (leaf) flutterLeaf(leaf);
+      if (leaf) push(-rnd(.15, .35), 1.6);              // el tronco responde levemente
+    }
+    function flutterLeaf(leaf) {
       leaf.busy = true; fluttering++;
       var hx = leaf.x, hy = leaf.y, ha = leaf.a, ph = rnd(0, 6), spin = rnd(12, 26) * (Math.random() < .5 ? -1 : 1);
       var dx = Math.max(-rnd(10, 30), 16 - hx), dy = Math.min(Math.max(rnd(-12, 22), 24 - hy), 976 - hy);   // el aire sopla hacia la izquierda; sin salir del lienzo
@@ -359,7 +362,15 @@
           leaf.applyT();
         },
         onComplete: function () { leaf.x = hx; leaf.y = hy; leaf.a = ha; leaf.applyT(); leaf.busy = false; fluttering--; } }));
-      push(-rnd(.15, .35), 1.6);                        // el tronco responde levemente
+    }
+    /** Clic del ratón: un puñado de hojas del árbol da un respingo y el tronco cede un poco. */
+    function startle() {
+      if (!started || !inView) return;
+      for (var k = 0, n = 0; k < 60 && n < 12 && fluttering < 24; k++) {
+        var l = state.leaves[Math.floor(Math.random() * state.leaves.length)];
+        if (!l.busy && l.pop > .99) { flutterLeaf(l); n++; }
+      }
+      push(-.55, .5);
     }
 
     /* ---------- Viento ambiente: rachas tenues dentro del follaje ---------- */
@@ -394,8 +405,8 @@
       window.addEventListener("scroll", function () { if (!on) { on = true; lastY = window.scrollY - 1; gsap.ticker.add(tick); } }, { passive: true });
     }
 
-    /* ---------- Hojas viajeras por encima de la página (móvil) ----------
-       El árbol queda quieto y tenue tras el contenido. Tres hojas se sueltan de él y las empuja un viento que cambia: ráfagas que
+    /* ---------- Hojas viajeras por encima de la página ----------
+       En móvil el árbol queda quieto y tenue tras el contenido; en escritorio salen cuando termina de crecer. Unas hojas se sueltan de él y las empuja un viento que cambia: ráfagas que
        arrecian y amainan, y cuya dirección oscila (sopla sobre todo hacia la izquierda). Cada hoja tiene inercia, cae despacio,
        se bambolea de lado a lado y se voltea más cuanto más fuerte sopla. Al salir por un borde reaparece por el opuesto. */
     function floatLeaves() {
@@ -405,13 +416,13 @@
       document.body.appendChild(sky);
       var g = sky.querySelector("g"), list = state.leaves, T = 0, ph0 = rnd(0, 6);
       var vw = function () { return window.innerWidth; }, vh = function () { return window.innerHeight; };
-      var P = [40, 150, 260].map(function (idx, n) {
+      var P = (wide ? [40, 95, 150, 205, 260] : [40, 150, 260]).map(function (idx, n) {
         var src = list[idx], box = src.g.getBoundingClientRect();
         var leaf = makeLeaf(src.mood, true, false, g);
         src.g.style.display = "none";                       // la hoja del árbol quieto pasa a la capa superior
-        leaf.x = box.left + box.width / 2; leaf.y = box.top + box.height / 2; leaf.a = src.a; leaf.s = .55 + .1 * n; leaf.o = 1; leaf.apply();
+        leaf.x = box.left + box.width / 2; leaf.y = box.top + box.height / 2; leaf.a = src.a; leaf.s = .55 + .1 * (n % 3); leaf.o = 1; leaf.apply();
         var ang = n * 2.094 + rnd(-.4, .4), rad = rnd(34, 64);        // al seguir el dedo, cada hoja se coloca en su sitio alrededor
-        return { leaf: leaf, vx: 0, vy: 0, ph: rnd(0, 6.28), f: rnd(1.3, 2.1), mass: rnd(.8, 1.25), tumble: rnd(.8, 1.3),
+        return { leaf: leaf, vx: 0, vy: 0, hop: 0, ph: rnd(0, 6.28), f: rnd(1.3, 2.1), mass: rnd(.8, 1.25), tumble: rnd(.8, 1.3),
           ox: Math.cos(ang) * rad, oy: Math.sin(ang) * rad, ease: rnd(7, 11) };
       });
       /* Táctil: mientras hay un dedo en la pantalla (pulsando o arrastrando), las hojas lo siguen con un muelle suave; al soltarlo
@@ -426,6 +437,23 @@
       document.addEventListener("touchmove", onTouch, { passive: true });
       document.addEventListener("touchend", onTouch, { passive: true });
       document.addEventListener("touchcancel", onTouch, { passive: true });
+      /* Ratón: mientras se mueve, las hojas acuden a su alrededor; al quedarse quieto se las vuelve a llevar el viento, para no
+         tapar la lectura. Con cada clic saltan lejos del puntero, y luego regresan. */
+      var mouse = { until: 0, x: 0, y: 0 };
+      document.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        mouse.x = e.clientX; mouse.y = e.clientY; mouse.until = T + 1.1;
+      }, { passive: true });
+      document.documentElement.addEventListener("mouseleave", function () { mouse.until = 0; });
+      document.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        P.forEach(function (p) {
+          var dx = p.leaf.x - e.clientX, dy = p.leaf.y - e.clientY, d = Math.hypot(dx, dy) || 1, f = rnd(330, 480) * (d < 260 ? 1 : .6);
+          p.vx = dx / d * f + rnd(-70, 70); p.vy = dy / d * f * .7 - rnd(150, 260);      // hacia fuera y con un brinco hacia arriba
+          p.hop = rnd(.7, 1);
+        });
+        startle();
+      }, { passive: true });
       function wind(t) {                                    // fuerza 0..1 de la ráfaga y dirección (rad; π = hacia la izquierda)
         var gust = Math.max(0, .55 * Math.sin(t * .33 + ph0) + .45 * Math.sin(t * .11 + 2.3 * ph0) + .15);
         return { k: Math.min(1, gust), dir: Math.PI + .9 * Math.sin(t * .17 + ph0) + .35 * Math.sin(t * .53) };
@@ -443,6 +471,16 @@
             l.applyT();
             return;
           }
+          p.hop = Math.max(0, p.hop - dt);
+          if (T < mouse.until && !p.hop) {                  // acude al ratón con inercia, sin llegar a taparlo
+            var gx = (mouse.x + p.ox - l.x) * p.ease * .45, gy = (mouse.y + p.oy - l.y) * p.ease * .45, gs = Math.hypot(gx, gy), cap = gs > 950 ? 950 / gs : 1;
+            p.vx += (gx * cap - vx) * Math.min(1, 6 * dt); p.vy += (gy * cap - vy) * Math.min(1, 6 * dt);
+            l.x += p.vx * dt; l.y += p.vy * dt;
+            var ta = Math.atan2(p.vy, p.vx) * 57.3 + 90 + Math.sin(T * p.f * 1.4 + p.ph) * 25, da = ((ta - l.a) % 360 + 540) % 360 - 180;
+            l.a += da * Math.min(1, 4 * dt) * Math.min(1, Math.hypot(p.vx, p.vy) / 60);   // casi parada, no gira sobre sí misma
+            l.applyT();
+            return;
+          }
           p.vx += (wx - vx) * 1.3 * m * dt; p.vy += (wy - vy) * 1.3 * m * dt;                       // el aire arrastra a la hoja: inercia
           var sp = Math.hypot(p.vx, p.vy) || 1, sway = Math.sin(T * p.f + p.ph) * (10 + 26 * w.k);  // bamboleo de lado a lado
           var x = l.x + (p.vx - p.vy / sp * sway) * dt, y = l.y + (p.vy + p.vx / sp * sway) * dt;
@@ -450,7 +488,8 @@
           if (x < -pad) { x = W + pad; y = rnd(70, H - 20); } else if (x > W + pad) { x = -pad; y = rnd(70, H - 20); }
           if (y > H + pad) { y = -pad; x = rnd(20, W - 20); } else if (y < -pad) { y = H + pad; x = rnd(20, W - 20); }
           l.x = x; l.y = y;
-          l.a = Math.atan2(p.vy, p.vx) * 57.3 + 90 + Math.sin(T * p.f * 1.4 + p.ph) * (28 + 70 * w.k) * p.tumble;   // la punta sigue el viento y se voltea al arreciar
+          var wa = Math.atan2(p.vy, p.vx) * 57.3 + 90 + Math.sin(T * p.f * 1.4 + p.ph) * (28 + 70 * w.k) * p.tumble;
+          l.a += (((wa - l.a) % 360 + 540) % 360 - 180) * Math.min(1, 9 * dt);   // la punta sigue el viento y se voltea al arreciar
           l.applyT();
         });
       }
@@ -471,6 +510,7 @@
       N.onReveal(function () {                          // el crecimiento empieza cuando ya se ve la página
         grow(function () {
           if (!animated) return;
+          floatLeaves();
           started = true; setActive();                  // desde aquí corre el bucle, salvo que el árbol salga del viewport o la pestaña se oculte
           master.call(ambientWind, null, master.time() + 1.5);
           master.call(flutter, null, master.time() + 2.5);
