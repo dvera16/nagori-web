@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Beta de Nagori — Las novedades, antes que nadie</title>
 <meta name="description" content="Prueba antes que nadie las novedades de Nagori, el diario íntimo pintado a la acuarela para Android. Gratis, sin cuentas y en dos pasos." />
+<link rel="canonical" href="https://nagori.page/beta/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Nagori" />
-<meta property="og:url" content="https://dvera16.github.io/nagori-web/beta/" />
+<meta property="og:url" content="https://nagori.page/beta/" />
 <meta property="og:title" content="Las novedades de Nagori, antes que nadie" />
 <meta property="og:description" content="El diario íntimo pintado a la acuarela para Android. Gratis, sin cuentas, en dos pasos. / The private journal painted in watercolor, for Android. Free, no sign-up, two steps." />
-<meta property="og:image" content="https://dvera16.github.io/nagori-web/assets/og-nagori.jpg" />
+<meta property="og:image" content="https://nagori.page/assets/og-nagori.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#F1D5A6" />
 <link rel="icon" href="../assets/icon.png" />
@@ -277,7 +278,7 @@
   var msgs = { es: "Enlace copiado", en: "Link copied" };
   document.querySelectorAll("[data-share]").forEach(function (button) {
     button.addEventListener("click", function () {
-      var url = "https://dvera16.github.io/nagori-web/beta/?utm_source=invitacion&utm_medium=compartir&utm_campaign=beta";
+      var url = "https://nagori.page/beta/?utm_source=invitacion&utm_medium=compartir&utm_campaign=beta";
       var msg = button.parentNode.querySelector("[data-share-msg]");
       if (navigator.share) {
         navigator.share({ title: "Nagori", text: root.lang === "en" ? "Try Nagori, a private journal painted in watercolor:" : "Prueba Nagori, un diario íntimo pintado a la acuarela:", url: url }).catch(function () {});
