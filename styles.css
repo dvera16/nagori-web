@@ -199,6 +199,7 @@ a.social svg { width: 20px; height: 20px; }
 .hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .hero-actions .btn-secondary { margin-top: 0; }
+@media (max-width: 860px) { .solo-pc { display: none !important; } }   /* en el móvil no sirve: los códigos se leen con su cámara */
 .hero-note { margin: 0; max-width: 46ch; font: 400 14px/1.5 var(--font-body); color: var(--text-secondary); }
 .hero-note strong { font-weight: 600; color: var(--ink); }
 .hero-phone { display: flex; justify-content: center; opacity: 0; }
